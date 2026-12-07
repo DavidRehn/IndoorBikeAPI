@@ -83,9 +83,11 @@ namespace BLE_FTMS_bridge.HTTP
                     // Request for trainer status
                     else if ((req.HttpMethod == "GET") && (req.Url.AbsolutePath == "/trainer_status"))
                     {
+                        String spinDownStatus = trainer.trainerStatus.SpinDownStatus.ToString();
+
                         var status = new {trainer.trainerStatus.IsRunning,
                                           trainer.trainerStatus.IsPaused,
-                                          trainer.trainerStatus.SpinDownStatus,
+                                          spinDownStatus,
                                           trainer.trainerStatus.SpinDownTargetSpeedLowKph,
                                           trainer.trainerStatus.SpinDownTargetSpeedHighKph,
                                           trainer.trainerStatus.SpinDownResult};

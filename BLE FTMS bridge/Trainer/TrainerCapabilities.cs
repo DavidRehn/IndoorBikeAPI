@@ -42,27 +42,27 @@ namespace BLETestApp.Trainer
 
         // Supported ranges
 
-        // Resistance (resolution: 0.1)
+        // Resistance 
         public double MinResistance { get; set; }
         public double MaxResistance { get; set; }
         public double ResistanceIncrement { get; set; }
 
-        // Heart rate (resolution: 1 bpm)
+        // Heart rate
         public byte MinHeartRate { get; set; }
         public byte MaxHeartRate { get; set; }
         public byte HeartRateIncrement { get; set; }
 
-        // Speed (resolution: 0.01 km/h)
+        // Speed
         public double MinSpeedKph { get; set; }
         public double MaxSpeedKph { get; set; }
         public double SpeedIncrementKph { get; set; }
 
-        // Inclination (resolution: 0.1%)
+        // Inclination 
         public double MinInclination { get; set; }
         public double MaxInclination { get; set; }
         public double InclinationIncrement { get; set; }
 
-        // Power (resolution: 1 W)
+        // Power 
         public short MinPowerWatts { get; set; }
         public short MaxPowerWatts { get; set; }
         public short PowerIncrementWatts { get; set; }
