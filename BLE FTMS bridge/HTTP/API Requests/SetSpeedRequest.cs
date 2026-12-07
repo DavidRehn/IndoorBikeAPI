@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BLE_FTMS_bridge.HTTP
+namespace BLE_FTMS_bridge.HTTP.API_Requests
 {
-    public class ConnectRequest
+    public class SetSpeedRequest
     {
-        public ulong Address { get; set; }
+        public double Speed { get; set; }
     }
 }
