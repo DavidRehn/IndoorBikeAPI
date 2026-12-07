@@ -1,4 +1,4 @@
-# BLE FTMS bridge
+# IndoorBikeAPI
 
 A Windows-based API for communicating with and controlling indoor cycling trainers over Bluetooth Low Energy (BLE).
 
