@@ -17,8 +17,8 @@ The application uses the Fitness Machine Service (FTMS) standard to communicate 
 
 ## Endpoints
 
-The application exposes trainer functionality through HTTP endpoints. Requests and responses use JSON where applicable.
-POST and PUT endpoints will contain a body in this format:
+The application exposes trainer functionality through HTTP endpoints. Requests and responses use JSON where applicable. JSON field names in requests are not case-sensitive.
+POST and PUT requests return a JSON response containing a success field indicating whether the operation was successful.
 ```json
 {
   "success": true
@@ -107,7 +107,7 @@ Example response:
 ### GET /trainer_state
 
 Returns the current training data.
-Fields representing features unsupported by the trainer will be 0. Check /trainer_capabilities to see which features are supported.
+Fields corresponding to unsupported features will return 0. Refer to /trainer_capabilities to determine which features are supported by the connected trainer.
 
 Example response:
 
@@ -131,3 +131,172 @@ Example response:
 ```
 
 
+### GET /trainer_status
+
+Returns the trainer's current operating state and spin-down status.
+
+Example response:
+
+```json
+{
+  "IsRunning":null,
+  "IsPaused":null,
+  "SpinDownStatus":"NotStarted",
+  "SpinDownTargetSpeedLowKph":null,
+  "SpinDownTargetSpeedHighKph":null,
+  "SpinDownResult":null
+}
+```
+
+
+### GET /trainer_configuration
+
+Returns the trainer's current configuration and target settings.
+
+Target modes: speed, incline, resistance, power, simulation are mutually exclusive, meaning only one can be targeted at once. The old targets reset and the mode is automatically switched when a new target is set.
+
+Example response:
+
+```json
+{
+  "ControlMode":"Resistance",
+  "TargetSpeedKph":null,
+  "TargetInclination":null,
+  "TargetResistance":5,
+  "TargetPowerWatts":null,
+  "TargetHeartRate":null,
+  "TargetCadenceRpm":null,
+  "WindSpeed":null,
+  "Grade":null,
+  "RollingResistanceCoefficient":null,
+  "WindResistanceCoefficient":null,
+  "WheelCircumferenceMm":null
+}
+```
+
+
+### PUT /set_target_speed
+
+Sets the trainer's target speed. Refer to /trainer_capabilities to determine range and resolution.
+
+Unit: Km/h
+
+Expected request body format:
+
+```json
+{
+  "speed": 20.0
+}
+```
+
+
+### PUT /set_target_incline
+
+Sets the trainer's target incline. Refer to /trainer_capabilities to determine range and resolution.
+
+Unit: %
+
+Expected request body format:
+
+```json
+{
+  "incline": 5.0
+}
+```
+
+
+### PUT /set_target_resistance
+
+Sets the trainer's target resistance. Refer to /trainer_capabilities to determine range and resolution.
+
+Unit: none
+
+Expected request body format:
+
+```json
+{
+  "resistance": 10.0
+}
+```
+
+
+### PUT /set_target_power
+
+Sets the trainer's target power. Refer to /trainer_capabilities to determine range and resolution.
+
+Unit: W
+
+Expected request body format:
+
+```json
+{
+  "power": 100
+}
+```
+
+
+### PUT /set_target_cadence
+
+Sets the trainer's target cadence.
+
+Unit: rpm
+
+Expected request body format:
+
+```json
+{
+  "cadence": 80.0
+}
+```
+
+
+### PUT /set_target_heartrate
+
+Sets the trainer's target heart rate. Refer to /trainer_capabilities to determine range and resolution.
+
+Unit: bpm
+
+Expected request body format:
+
+```json
+{
+  "heartrate": 140
+}
+```
+
+
+### PUT /set_simulation_parameters
+
+Sets the trainer's target simulation parameters. 
+
+Units: <br>
+- Wind speed: m/s, negative means headwind, positive means tailwind <br>
+- Grade: % <br>
+- RRC: none <br>
+- WRC: none
+
+Expected request body format:
+
+```json
+{
+  "windspeed": -5.0,
+  "grade": 3.0,
+  "RollingResistanceCoefficient": 0.004,
+  "WindResistanceCoefficient": 0.5
+}
+```
+
+
+### PUT /set_wheel_circumference
+
+Sets the trainer's target wheel circumference. 
+
+Unit: mm
+
+Expected request body format:
+
+```json
+{
+  "WheelCircumference": 2100.0
+}
+```
