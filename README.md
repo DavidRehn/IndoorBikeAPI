@@ -300,3 +300,10 @@ Expected request body format:
   "WheelCircumference": 2100.0
 }
 ```
+
+
+### POST /shutdown
+
+Shuts down the API application.
+
+
